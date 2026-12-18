@@ -40,23 +40,6 @@
       z-index: 1;
     }
 
-    .preview-btn {
-      position: fixed;
-      bottom: 14px;
-      right: 14px;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.08);
-      color: rgba(255, 255, 255, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      backdrop-filter: blur(6px);
-    }
-
     .screen {
       position: fixed;
       inset: 0;
@@ -384,7 +367,6 @@
 </head>
 <body>
   <canvas id="particles"></canvas>
-  <button class="preview-btn" id="previewBtn">Preview Now</button>
 
   <!-- 1. COUNTDOWN SCREEN -->
   <section class="screen active" id="screen-countdown">
@@ -507,8 +489,6 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    document.getElementById("previewBtn").addEventListener("click", startFlow);
-
     const envelope = document.getElementById("envelope");
     envelope.addEventListener("click", () => {
       envelope.classList.add("open");
@@ -527,7 +507,6 @@
       }
     });
 
-    // Deduplicated unique photos in order (no month captions)
     const rawMemories = [
       "photo1.jpg",
       "photo2.jpg",
@@ -580,7 +559,6 @@
       slideTimer = setInterval(() => goToSlide(memIndex + 1), 2600);
     }
 
-    // Touch swipe support
     let touchStartX = 0;
     viewport.addEventListener("touchstart", e => {
       touchStartX = e.touches[0].clientX;
@@ -604,7 +582,6 @@
       showScreen("finale");
     });
 
-    // Ambient Sparkles & Confetti
     const canvas = document.getElementById("particles");
     const ctx = canvas.getContext("2d");
     let w, h, sparkles = [], confetti = [];
