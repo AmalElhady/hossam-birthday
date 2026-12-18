@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy Birthday Hossam — 2027</title>
-  <!-- Open Graph tags for WhatsApp/link preview -->
   <meta property="og:title" content="Happy Birthday Hossam" />
   <meta property="og:description" content="A little something waiting for you." />
   <meta property="og:image" content="gift-preview.jpg" />
@@ -20,7 +19,6 @@
       --bg-bottom: #120103;
       --cream: #faf3ea;
       --burgundy: #5e0d18;
-      --wax: #9e1522;
       --text-soft: rgba(255, 248, 240, 0.72);
     }
 
@@ -35,7 +33,6 @@
       overflow: hidden;
     }
 
-    /* Ambient Falling Sparkles */
     #particles {
       position: fixed;
       inset: 0;
@@ -43,7 +40,6 @@
       z-index: 1;
     }
 
-    /* Subtle Preview Button (remove before sending on Jan 16) */
     .preview-btn {
       position: fixed;
       bottom: 14px;
@@ -61,7 +57,6 @@
       backdrop-filter: blur(6px);
     }
 
-    /* Screens */
     .screen {
       position: fixed;
       inset: 0;
@@ -145,7 +140,7 @@
       color: var(--text-soft);
     }
 
-    /* Screen 2: Happy Birthday Flash */
+    /* Screen 2: Celebrate */
     .hb-script {
       font-family: 'Great Vibes', cursive;
       font-size: 74px;
@@ -166,7 +161,7 @@
       to { transform: scale(1); opacity: 1; }
     }
 
-    /* Screen 3: Wax Seal Envelope */
+    /* Screen 3: Envelope */
     .envelope-wrap {
       width: 100%;
       max-width: 340px;
@@ -192,9 +187,7 @@
       transition: transform 0.6s ease;
       transform-origin: top;
     }
-    .envelope-wrap.open .envelope-flap {
-      transform: rotateX(180deg);
-    }
+    .envelope-wrap.open .envelope-flap { transform: rotateX(180deg); }
     .wax-seal {
       position: absolute;
       top: 50%; left: 50%;
@@ -220,7 +213,7 @@
       margin-top: 22px;
     }
 
-    /* Screen 4: Letter + Favorite Song (Scrollable) */
+    /* Screen 4: Letter & Song */
     #screen-letter {
       justify-content: flex-start;
       overflow-y: auto;
@@ -297,15 +290,8 @@
       flex-shrink: 0;
     }
     .song-meta { flex: 1; }
-    .song-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 18px;
-    }
-    .song-sub {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      color: var(--text-soft);
-    }
+    .song-title { font-family: 'Playfair Display', serif; font-size: 18px; }
+    .song-sub { font-family: 'Montserrat', sans-serif; font-size: 11px; color: var(--text-soft); }
     .play-btn {
       width: 38px; height: 38px;
       border-radius: 50%;
@@ -331,22 +317,28 @@
       margin-top: 8px;
     }
 
-    /* Screen 5: Polaroid Memories */
-    .polaroid-stage {
+    /* Screen 5: Polaroid Track (No month captions) */
+    .polaroid-viewport {
       width: 100%;
-      max-width: 300px;
+      max-width: 310px;
+      overflow: hidden;
       margin: 26px auto 22px;
+      touch-action: pan-y;
+    }
+    .polaroid-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .polaroid-slide {
+      min-width: 100%;
+      padding: 0 6px;
     }
     .polaroid {
       background: #fff;
       padding: 14px 14px 28px;
       border-radius: 3px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-      transition: transform 0.35s ease, opacity 0.35s ease;
-    }
-    .polaroid.switching {
-      opacity: 0;
-      transform: translateX(-18px) rotate(-1.5deg);
     }
     .polaroid img {
       width: 100%;
@@ -451,7 +443,6 @@
         <div class="song-sub">For you</div>
       </div>
       <button class="play-btn" id="playBtn" aria-label="Play song">▶</button>
-      <!-- Put your mp3 file in the same folder named song.mp3 -->
       <audio id="bgAudio" src="song.mp3" loop></audio>
     </div>
 
@@ -461,10 +452,8 @@
   <!-- 5. POLAROID MEMORIES -->
   <section class="screen" id="screen-memories">
     <div class="script-title" style="font-size:48px;">Memories of the Year</div>
-    <div class="polaroid-stage">
-      <div class="polaroid" id="polaroidCard">
-        <img id="memImg" src="photo1.jpg" alt="Memory" />
-      </div>
+    <div class="polaroid-viewport" id="polaroidViewport">
+      <div class="polaroid-track" id="polaroidTrack"></div>
     </div>
     <div class="dots" id="dots"></div>
     <button class="next-link" id="toFinale">Continue →</button>
@@ -518,17 +507,14 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Preview button to test the whole flow immediately
     document.getElementById("previewBtn").addEventListener("click", startFlow);
 
-    // Envelope click -> Letter
     const envelope = document.getElementById("envelope");
     envelope.addEventListener("click", () => {
       envelope.classList.add("open");
       setTimeout(() => showScreen("letter"), 650);
     });
 
-    // Song player
     const audio = document.getElementById("bgAudio");
     const playBtn = document.getElementById("playBtn");
     playBtn.addEventListener("click", () => {
@@ -541,63 +527,75 @@
       }
     });
 
-    // Polaroid Memories: unique images in order, no month captions, no duplicate slots
-    const memories = [
-      { img: "photo1.jpg" },
-      { img: "photo2.jpg" },
-      { img: "photo3.jpg" },
-      { img: "photo4.jpg" },
-      { img: "photo5.jpg" },
-      { img: "photo6.jpg" },
-      { img: "photo7.jpg" },
+    // Deduplicated unique photos in order (no month captions)
+    const rawMemories = [
+      "photo1.jpg",
+      "photo2.jpg",
+      "photo3.jpg",
+      "photo4.jpg",
+      "photo5.jpg",
+      "photo6.jpg",
+      "photo7.jpg"
     ];
+    const memories = Array.from(new Set(rawMemories));
 
-    let memIndex = 0;
-    const polaroidCard = document.getElementById("polaroidCard");
-    const memImg = document.getElementById("memImg");
+    const track = document.getElementById("polaroidTrack");
+    const viewport = document.getElementById("polaroidViewport");
     const dotsWrap = document.getElementById("dots");
+    let memIndex = 0;
     let slideTimer;
 
-    memories.forEach((_, i) => {
+    memories.forEach((src, i) => {
+      const slide = document.createElement("div");
+      slide.className = "polaroid-slide";
+
+      const card = document.createElement("div");
+      card.className = "polaroid";
+
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = `Memory ${i + 1}`;
+
+      card.appendChild(img);
+      slide.appendChild(card);
+      track.appendChild(slide);
+
       const dot = document.createElement("div");
       dot.className = "dot" + (i === 0 ? " active" : "");
       dot.onclick = () => {
-        showMemory(i);
+        goToSlide(i);
         restartSlideshow();
       };
       dotsWrap.appendChild(dot);
     });
 
-    function showMemory(i, animate = true) {
-      const nextIndex = ((i % memories.length) + memories.length) % memories.length;
-      const applyChange = () => {
-        memIndex = nextIndex;
-        memImg.src = memories[memIndex].img;
-        [...dotsWrap.children].forEach((d, idx) => d.classList.toggle("active", idx === memIndex));
-      };
-
-      if (!animate) {
-        applyChange();
-        return;
-      }
-
-      polaroidCard.classList.add("switching");
-      setTimeout(() => {
-        applyChange();
-        polaroidCard.classList.remove("switching");
-      }, 220);
+    function goToSlide(i) {
+      memIndex = ((i % memories.length) + memories.length) % memories.length;
+      track.style.transform = `translate3d(-${memIndex * 100}%, 0, 0)`;
+      [...dotsWrap.children].forEach((d, idx) => d.classList.toggle("active", idx === memIndex));
     }
 
     function restartSlideshow() {
       clearInterval(slideTimer);
-      slideTimer = setInterval(() => {
-        showMemory(memIndex + 1, true);
-      }, 2600);
+      slideTimer = setInterval(() => goToSlide(memIndex + 1), 2600);
     }
+
+    // Touch swipe support
+    let touchStartX = 0;
+    viewport.addEventListener("touchstart", e => {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    viewport.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) {
+        goToSlide(dx < 0 ? memIndex + 1 : memIndex - 1);
+        restartSlideshow();
+      }
+    });
 
     document.getElementById("toMemories").addEventListener("click", () => {
       showScreen("memories");
-      showMemory(0, false);
+      goToSlide(0);
       restartSlideshow();
     });
 
@@ -606,7 +604,7 @@
       showScreen("finale");
     });
 
-    // Ambient Sparkles & Confetti Canvas
+    // Ambient Sparkles & Confetti
     const canvas = document.getElementById("particles");
     const ctx = canvas.getContext("2d");
     let w, h, sparkles = [], confetti = [];
