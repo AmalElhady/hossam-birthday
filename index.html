@@ -342,7 +342,11 @@
       padding: 14px 14px 28px;
       border-radius: 3px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-      transition: transform 0.5s ease, opacity 0.5s ease;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .polaroid.switching {
+      opacity: 0;
+      transform: translateX(-18px) rotate(-1.5deg);
     }
     .polaroid img {
       width: 100%;
@@ -537,7 +541,7 @@
       }
     });
 
-    // Polaroid Memories (without month captions)
+    // Polaroid Memories: unique images in order, no month captions, no duplicate slots
     const memories = [
       { img: "photo1.jpg" },
       { img: "photo2.jpg" },
@@ -549,6 +553,7 @@
     ];
 
     let memIndex = 0;
+    const polaroidCard = document.getElementById("polaroidCard");
     const memImg = document.getElementById("memImg");
     const dotsWrap = document.getElementById("dots");
     let slideTimer;
@@ -556,23 +561,44 @@
     memories.forEach((_, i) => {
       const dot = document.createElement("div");
       dot.className = "dot" + (i === 0 ? " active" : "");
-      dot.onclick = () => showMemory(i);
+      dot.onclick = () => {
+        showMemory(i);
+        restartSlideshow();
+      };
       dotsWrap.appendChild(dot);
     });
 
-    function showMemory(i) {
-      memIndex = i;
-      memImg.src = memories[i].img;
-      [...dotsWrap.children].forEach((d, idx) => d.classList.toggle("active", idx === i));
+    function showMemory(i, animate = true) {
+      const nextIndex = ((i % memories.length) + memories.length) % memories.length;
+      const applyChange = () => {
+        memIndex = nextIndex;
+        memImg.src = memories[memIndex].img;
+        [...dotsWrap.children].forEach((d, idx) => d.classList.toggle("active", idx === memIndex));
+      };
+
+      if (!animate) {
+        applyChange();
+        return;
+      }
+
+      polaroidCard.classList.add("switching");
+      setTimeout(() => {
+        applyChange();
+        polaroidCard.classList.remove("switching");
+      }, 220);
+    }
+
+    function restartSlideshow() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => {
+        showMemory(memIndex + 1, true);
+      }, 2600);
     }
 
     document.getElementById("toMemories").addEventListener("click", () => {
       showScreen("memories");
-      showMemory(0);
-      clearInterval(slideTimer);
-      slideTimer = setInterval(() => {
-        showMemory((memIndex + 1) % memories.length);
-      }, 2600);
+      showMemory(0, false);
+      restartSlideshow();
     });
 
     document.getElementById("toFinale").addEventListener("click", () => {
