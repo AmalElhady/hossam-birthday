@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>عيد ميلاد حسام — 16/1/2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+--bg-dark: #26070b;
+--bg-mid: #470d16;
+--gold: #e7c58b;
+--cream: #fbf4ea;
+--wax: #7d1522;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+font-family: 'Alexandria', sans-serif;
+background: radial-gradient(circle at top, var(--bg-mid), var(--bg-dark) 75%);
+color: var(--cream);
+min-height: 100vh;
+overflow-x: hidden;
+}
+.container {
+max-width: 520px;
+margin: 0 auto;
+padding: 36px 20px 80px;
+text-align: center;
+}
+.badge {
+display: inline-block;
+border: 1px solid rgba(231,197,139,.45);
+color: var(--gold);
+padding: 6px 14px;
+border-radius: 999px;
+font-size: 12px;
+letter-spacing: 1px;
+margin-bottom: 14px;
+}
+h1, .script {
+font-family: 'Aref Ruqaa', serif;
+color: var(--gold);
+font-weight: 700;
+}
+h1 { font-size: 42px; line-height: 1.25; margin-bottom: 10px; }
+.subtitle { color: rgba(251,244,234,.82); font-size: 14px; margin-bottom: 28px; }
+
+/* Countdown */
+.countdown {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 10px;
+margin: 24px 0 30px;
+}
+.time-box {
+background: rgba(255,255,255,.06);
+border: 1px solid rgba(231,197,139,.3);
+border-radius: 16px;
+padding: 16px 8px;
+backdrop-filter: blur(8px);
+}
+.time-box .num { font-size: 28px; font-weight: 700; color: var(--gold); }
+.time-box .lbl { font-size: 11px; opacity: .8; margin-top: 4px; }
+
+.btn {
+background: linear-gradient(135deg, #f0d5a4, #c59b57);
+color: #26070b;
+border: none;
+padding: 14px 28px;
+border-radius: 999px;
+font-weight: 700;
+font-size: 15px;
+cursor: pointer;
+transition: transform .2s ease, opacity .2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+.preview-toggle {
+position: fixed;
+bottom: 14px;
+left: 14px;
+background: rgba(0,0,0,.55);
+color: var(--gold);
+border: 1px solid rgba(231,197,139,.4);
+padding: 8px 12px;
+border-radius: 999px;
+font-size: 11px;
+cursor: pointer;
+z-index: 50;
+}
+
+/* Gift Content */
+#giftContent { display: none; margin-top: 34px; animation: fadeIn .8s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Envelope */
+.envelope-card {
+background: linear-gradient(160deg, #5e111c, #36080f);
+border: 1px solid rgba(231,197,139,.45);
+border-radius: 20px;
+padding: 36px 24px;
+margin: 24px 0;
+position: relative;
+cursor: pointer;
+}
+.seal {
+width: 64px; height: 64px;
+margin: 16px auto 0;
+border-radius: 50%;
+background: radial-gradient(circle at 30% 30%, #b52436, var(--wax));
+border: 2px solid var(--gold);
+display: grid; place-items: center;
+color: var(--gold); font-weight: 700; font-size: 18px;
+box-shadow: 0 10px 25px rgba(0,0,0,.45);
+}
+
+.letter {
+display: none;
+background: var(--cream);
+color: #2b1216;
+border-radius: 20px;
+padding: 28px 22px;
+text-align: right;
+line-height: 1.9;
+margin: 20px 0;
+box-shadow: 0 20px 50px rgba(0,0,0,.45);
+}
+.letter h3 { color: var(--wax); margin-bottom: 10px; font-size: 20px; }
+
+/* Song Card */
+.song-card {
+display: flex; align-items: center; gap: 14px;
+background: rgba(255,255,255,.08);
+border: 1px solid rgba(231,197,139,.3);
+border-radius: 16px;
+padding: 14px;
+margin: 22px 0;
+text-align: right;
+}
+.song-cover {
+width: 56px; height: 56px; border-radius: 12px;
+background: linear-gradient(135deg, var(--gold), #7d1522);
+display: grid; place-items: center; font-size: 24px; flex-shrink: 0;
+}
+
+/* Polaroids */
+.polaroids {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 16px;
+margin-top: 24px;
+}
+.polaroid {
+background: #fff;
+color: #222;
+padding: 10px 10px 26px;
+border-radius: 6px;
+box-shadow: 0 12px 24px rgba(0,0,0,.35);
+}
+.polaroid img {
+width: 100%; aspect-ratio: 4/5; object-fit: cover;
+background: #eadfd3; display: block;
+}
+.polaroid .cap { font-size: 12px; margin-top: 8px; color: #555; }
+
+.finale { margin-top: 44px; padding-top: 24px; border-top: 1px solid rgba(231,197,139,.25); }
+</style>
+</head>
+<body>
+<button class="preview-toggle" id="previewBtn">معاينة الهدية الآن</button>
+
+<main class="container">
+<div class="badge">16 • 01 • 2027</div>
+<h1>عيد ميلاد سعيد يا حسام</h1>
+<p class="subtitle">الهدية هتفتح تلقائياً أول ما يوصل يوم 16 يناير 2027</p>
+
+<section class="countdown" aria-label="العد التنازلي">
+<div class="time-box"><div class="num" id="days">00</div><div class="lbl">أيام</div></div>
+<div class="time-box"><div class="num" id="hours">00</div><div class="lbl">ساعات</div></div>
+<div class="time-box"><div class="num" id="minutes">00</div><div class="lbl">دقائق</div></div>
+<div class="time-box"><div class="num" id="seconds">00</div><div class="lbl">ثواني</div></div>
+</section>
+
+<button class="btn" id="openBtn" disabled>في انتظار 16/1/2027</button>
+
+<section id="giftContent">
+<div class="envelope-card" id="envelope">
+<div class="script" style="font-size:32px;">لأجلك أنت</div>
+<p style="font-size:13px;opacity:.85;margin-top:6px;">اضغط لفتح الظرف</p>
+<div class="seal">H</div>
+</div>
+
+<article class="letter" id="letter">
+<h3>إلى حسام،</h3>
+<p>
+كل سنة وأنت الأمان والضحكة والبيت. من أول يوم دخلت فيه حياتي وهي أحلى وأهدى،
+وبتمنى سنة 2027 تكون مليانة صحة ونجاح وكل اللي بتتمناه.
+</p>
+<p style="margin-top:12px;color:#7d1522;font-weight:700;">بحبك دايماً.</p>
+</article>
+
+<div class="song-card">
+<div class="song-cover">♪</div>
+<div>
+<div style="font-size:12px;color:var(--gold);">أغنيتنا المفضلة</div>
+<div style="font-weight:700;font-size:15px;">اكتب اسم الأغنية هنا</div>
+<div style="font-size:12px;opacity:.75;">ارفع ملف mp3 وربطه بوسم <audio></div>
+</div>
+</div>
+
+<h2 class="script" style="font-size:30px;margin-top:28px;">ذكرياتنا</h2>
+<div class="polaroids">
+<!-- استبدل روابط الصور بصوركم الحقيقية -->
+<div class="polaroid"><img src="photo1.jpg" alt="ذكرى 1"><div class="cap">أجمل بداية</div></div>
+<div class="polaroid"><img src="photo2.jpg" alt="ذكرى 2"><div class="cap">ضحكتك</div></div>
+<div class="polaroid"><img src="photo3.jpg" alt="ذكرى 3"><div class="cap">خروجة لا تُنسى</div></div>
+<div class="polaroid"><img src="photo4.jpg" alt="ذكرى 4"><div class="cap">إلى الأبد</div></div>
+</div>
+
+<div class="finale">
+<div class="script" style="font-size:34px;">صُنع بحب لك</div>
+<p class="subtitle" style="margin-top:6px;">Happy Birthday Hossam — 2027</p>
+</div>
+</section>
+</main>
+
+<script>
+const targetDate = new Date("2027-01-16T00:00:00").getTime();
+const openBtn = document.getElementById("openBtn");
+const giftContent = document.getElementById("giftContent");
+const envelope = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+const previewBtn = document.getElementById("previewBtn");
+
+function unlockGift() {
+openBtn.disabled = false;
+openBtn.textContent = "افتح الهدية";
+openBtn.onclick = () => {
+giftContent.style.display = "block";
+giftContent.scrollIntoView({ behavior: "smooth" });
+};
+}
+
+function updateTimer() {
+const now = Date.now();
+const diff = targetDate - now;
+if (diff <= 0) {
+["days","hours","minutes","seconds"].forEach(id => document.getElementById(id).textContent = "00");
+unlockGift();
+return;
+}
+const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+const m = Math.floor((diff / (1000 * 60)) % 60);
+const s = Math.floor((diff / 1000) % 60);
+
+document.getElementById("days").textContent = String(d).padStart(2, "0");
+document.getElementById("hours").textContent = String(h).padStart(2, "0");
+document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+}
+
+envelope.addEventListener("click", () => {
+letter.style.display = letter.style.display === "block" ? "none" : "block";
+});
+
+previewBtn.addEventListener("click", () => {
+unlockGift();
+giftContent.style.display = "block";
+letter.style.display = "block";
+giftContent.scrollIntoView({ behavior: "smooth" });
+});
+
+updateTimer();
+setInterval(updateTimer, 1000);
+</script>
+</body>
+</html>
